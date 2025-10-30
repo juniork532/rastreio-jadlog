@@ -8,4 +8,14 @@ export default defineConfig({
     outDir: 'dist',
   },
   plugins: [svelte()],
+  server: {
+    host: '0.0.0.0',
+    port: 5000,
+    strictPort: true,
+    allowedHosts: ['.replit.dev', '.repl.co']
+  },
+  preview: {
+    host: '0.0.0.0',
+    port: 5000
+  }
 })
