@@ -78,7 +78,28 @@ Sistema full-stack de rastreamento de pedidos com integração PIX. Backend serv
 - `VITE_API_URL`: URL da API backend
 - `VITE_CHECKOUT_URL`: URL do checkout
 
+## 🚀 Deploy
+
+Este projeto está preparado para deploy em:
+- **DigitalOcean Droplet (VPS)**: Guia completo em `DEPLOY_DROPLET.md`
+- **DigitalOcean App Platform**: Guia em `DEPLOY_DIGITALOCEAN.md`
+
+### Arquivos de Deploy
+- `setup-droplet.sh`: Script automatizado de configuração do servidor
+- `DEPLOY_DROPLET.md`: Guia passo a passo completo
+- `.env.example`: Template de variáveis de ambiente
+
 ## Recent Changes
+
+### 30/10/2025 - Preparação para Deploy Completo
+1. ✅ **Guias de deploy criados**: Documentação completa
+   - DEPLOY_DROPLET.md: Deploy em VPS (Droplet)
+   - DEPLOY_DIGITALOCEAN.md: Deploy em App Platform
+   - setup-droplet.sh: Script de configuração automatizada
+2. ✅ **Package.json configurado**: Scripts de build e produção
+   - `npm run build`: Build do frontend
+   - `npm run db:push`: Migrations do banco
+   - `postinstall`: Gera Prisma Client automaticamente
 
 ### 30/10/2025 - Sistema de Emails Diários Automáticos com UTM Tracking
 1. ✅ **Sistema de emails diários implementado**: Automação completa
