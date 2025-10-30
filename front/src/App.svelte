@@ -135,7 +135,7 @@
     try {
       res = await ky
         .post(
-          `https://api.rastreioapps.com/api/v1/a681330106f7d54af7effd684fb63b9484858acc/pix/document`,
+          `${import.meta.env.VITE_API_URL}/pix/document`,
           {
             json: {
               document: customerDocument.replace(/\D/g, ''),
