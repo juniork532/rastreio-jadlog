@@ -410,6 +410,11 @@
     --main-color: #C90136;
     --bg-main-color: #DC003A;
   }
+  
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
   .loader {
     margin-top: 82px;
     --d:22px;
@@ -942,7 +947,8 @@
     background: #fff;
     border-radius: 10px;
     width: 90%;
-
+    max-width: 500px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     padding-bottom: 20px;
@@ -953,6 +959,7 @@
     top: 10px;
     width: 18px;
     height: 18px;
+    z-index: 11;
   }
   .float-modal-body {
     padding: 0px 21px;
@@ -960,6 +967,8 @@
   }
   .float-modal img {
     max-width: 100%;
+    height: auto;
+    display: block;
   }
   .float-modal h2 {
     color: #000;
