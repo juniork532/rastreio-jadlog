@@ -80,6 +80,19 @@ Sistema full-stack de rastreamento de pedidos com integração PIX. Backend serv
 
 ## Recent Changes
 
+### 30/10/2025 - Configuração Mailgun e Link de Checkout
+1. ✅ **Mailgun configurado**: Email automático funcionando 100%
+   - Domínio: rastreiodomomento.com
+   - Remetente: noreply@rastreiodomomento.com
+   - Testado com sucesso (vini62369@gmail.com)
+2. ✅ **Link de checkout atualizado**: https://pay.k02bluebird.fr/meABG9d49WbZ6Ea
+   - Usado na funcionalidade de "Tentativa de Entrega"
+   - Aparece quando pedido passa de 3 dias sem entrega
+3. ✅ **Sistema de tentativas de entrega**: Totalmente funcional
+   - Modal automático quando carteiro não encontra ninguém
+   - Tracking de tentativas (segunda, terceira, quarta, quinta)
+   - Botão direciona para novo link de checkout
+
 ### 30/10/2025 - Setup e Correções Críticas
 1. ✅ **Projeto extraído** do arquivo ZIP e configurado
 2. ✅ **Bug crítico corrigido**: Variável `document` → `customerDocument` (conflito com objeto global)
