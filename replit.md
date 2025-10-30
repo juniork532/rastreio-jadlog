@@ -68,12 +68,18 @@ extracted_project/
 - `VITE_CHECKOUT_URL`: URL do checkout
 
 ## Recent Changes
-- 30/10/2025: Projeto extraído do arquivo ZIP e analisado
-- Identificado como sistema de rastreamento de pedidos com pagamento PIX
-- Estrutura full-stack Node.js/Svelte
+- 30/10/2025: Projeto extraído do arquivo ZIP e configurado no Replit
+- Bug crítico corrigido: Renomeada variável `document` para `customerDocument` para evitar conflito com objeto global do navegador
+- Configurado Vite para porta 5000 com hosts permitidos (.replit.dev, .repl.co)
+- Backend configurado na porta 3001
+- Banco de dados PostgreSQL configurado com Prisma
+- Workflow configurado para iniciar backend e frontend automaticamente
+- Dependências instaladas e projeto totalmente funcional
 
 ## Notas Técnicas
 - O backend usa Prisma para gerenciar o banco de dados PostgreSQL
-- O frontend está configurado para rodar na porta 5000 (será configurado)
-- Sistema de email dual (Nodemailer e Mailgun)
-- API possui endpoint de webhook para pagamentos
+- O frontend está configurado para rodar na porta 5000
+- Backend roda na porta 3001
+- Sistema de email dual (Nodemailer e Mailgun) - requer configuração de credenciais
+- API possui endpoint de webhook para pagamentos PIX
+- Aplicação totalmente funcional e pronta para uso
