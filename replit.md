@@ -80,6 +80,16 @@ Sistema full-stack de rastreamento de pedidos com integração PIX. Backend serv
 
 ## Recent Changes
 
+### 30/10/2025 - Sistema de Emails Diários Automáticos com UTM Tracking
+1. ✅ **Sistema de emails diários implementado**: Automação completa
+   - Cron job rodando diariamente às 10h (America/Sao_Paulo)
+   - 7 templates de email diferentes (dia 1 ao dia 7)
+   - Progressão sequencial: dia 1 → 2 → 3 → 4 → 5 → 6 → 7
+   - Valor fixo: R$ 27,90 em todos os emails
+   - UTM tracking único por email (email_dia1 até email_dia7)
+   - Email inicial removido (não envia no momento da compra)
+   - Endpoint de teste: `/api/v1/.../test-daily-emails`
+
 ### 30/10/2025 - Analytics e Configurações Finais
 1. ✅ **Microsoft Clarity integrado**: Analytics de comportamento do usuário
    - Project ID: r4qrxvkbb9

@@ -15,15 +15,17 @@ datasource db {
 
 
 model Transaction {
-  id           Int      @id @default(autoincrement())
-  externalId   String?  
-  document     String
-  status       String   @default("paid")
-  paidAmount   Float?   @default(0)
-  paidAt       DateTime?
-  rawJson      String?
-  customerId   Int
-  customer     Customer @relation(fields: [customerId], references: [id])
+  id             Int      @id @default(autoincrement())
+  externalId     String?  
+  document       String
+  status         String   @default("paid")
+  paidAmount     Float?   @default(0)
+  paidAt         DateTime?
+  rawJson        String?
+  customerId     Int
+  lastEmailSent  DateTime?
+  lastEmailDay   Int?     @default(0)
+  customer       Customer @relation(fields: [customerId], references: [id])
 }
 
 model Customer {
