@@ -1,10 +1,9 @@
 #!/bin/bash
 
-echo "Iniciando backend na porta 3001..."
-node index.js &
+echo "🔨 Buildando frontend..."
+cd front && npm run build
 
-echo "Aguardando backend iniciar..."
-sleep 3
-
-echo "Iniciando frontend na porta 5000..."
-cd front && npm run dev
+echo ""
+echo "🚀 Iniciando servidor na porta 5000..."
+cd ..
+node index.js

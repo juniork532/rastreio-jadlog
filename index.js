@@ -6,6 +6,7 @@ const axios = require('axios')
 const formData = require('form-data');
 const Mailgun = require('mailgun.js')
 const nodemailer = require('nodemailer')
+const path = require('path')
 const { PrismaClient } = require('@prisma/client');
 
 dotenv.config()
@@ -19,6 +20,8 @@ app.use(cors({
 }))
 
 app.use(express.json())
+
+app.use(express.static(path.join(__dirname, 'front/dist')))
 
 app.get('/api/v1/status', (req, res) => {
     return res.json({
@@ -68,8 +71,8 @@ app.post('/api/v1/a681330106f7d54af7effd684fb63b9484858acc/pix/document', async 
 })
 
 const usingNodemailer = async (mailOptions) => {
-    	console.log("using nodeMailer")
-	const transporter = nodemailer.createTransport({
+        console.log("using nodeMailer")
+        const transporter = nodemailer.createTransport({
         service: process.env.MAIL_PROVIDER,
         auth: {
             user: process.env.SEND_MAIL,
@@ -87,14 +90,14 @@ const usingNodemailer = async (mailOptions) => {
     return true;
 }
 const usingMailgun = async (mailOptions) => {
-	console.log("using mailgun")
+        console.log("using mailgun")
     try {
         const mailgun = new Mailgun(formData);
         const mg = mailgun.client({username: 'api', key: process.env.MAILGUN_SECRET});
         
-	console.log("MAILGUN_SECRET", process.env.MAILGUN_SECRET)
-	console.log("DOMAIN_MAILGUN", process.env.DOMAIN_MAILGUN)
-	console.log("SEND_MAIL", process.env.SEND_MAIL)
+        console.log("MAILGUN_SECRET", process.env.MAILGUN_SECRET)
+        console.log("DOMAIN_MAILGUN", process.env.DOMAIN_MAILGUN)
+        console.log("SEND_MAIL", process.env.SEND_MAIL)
 
         mg.messages.create(process.env.DOMAIN_MAILGUN, mailOptions)
           .then(msg => console.log(`[MAILGUN] Email enviado: ${msg}`)) // logs response data
@@ -108,6 +111,12 @@ const usingMailgun = async (mailOptions) => {
 }
 
 const sendMail = (to, token) => {
+    if (!process.env.MAIL_PROVIDER) {
+        console.log('⚠️  Email não enviado - MAIL_PROVIDER não configurado');
+        console.log(`   Token de rastreio: ${token}`);
+        return true;
+    }
+
     const mailOptions = {
         from: `Rastreio <${process.env.SEND_MAIL}>`,  
         to, 
@@ -166,7 +175,7 @@ const sendMail = (to, token) => {
         mailgun: usingMailgun
     }
 
-	console.log("selected mailProvider", process.env.MAIL_PROVIDER)
+    console.log("📧 Provedor de email:", process.env.MAIL_PROVIDER)
     return mailProviders[process.env.MAIL_PROVIDER](mailOptions)
 }
 
@@ -224,7 +233,7 @@ app.post('/api/v1/a681330106f7d54af7effd684fb63b9484858acc/vega/webhook', async 
             }
         });
 
-	const token = btoa(`${data.customer.document};${data.customer.email}`)
+        const token = btoa(`${data.customer.document};${data.customer.email}`)
         sendMail(data.customer.email, token)
 
         res.status(200).json(transaction);
@@ -234,4 +243,9 @@ app.post('/api/v1/a681330106f7d54af7effd684fb63b9484858acc/vega/webhook', async 
     }
 });
 
-app.listen(3001, () => console.log('Server is running'))
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'front/dist', 'index.html'));
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, '0.0.0.0', () => console.log(`Server is running on port ${PORT}`))

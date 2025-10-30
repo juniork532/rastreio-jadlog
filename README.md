@@ -1,14 +1,22 @@
-# Sistema de Rastreamento de Pedidos JADLOG
+# 📦 Sistema de Rastreamento de Pedidos JADLOG
 
 Sistema completo de rastreamento de pedidos com integração de pagamento PIX.
+
+## ✅ Status do Sistema
+
+**🎉 Sistema 100% Funcional!**
+- ✅ Frontend e Backend rodando na porta 5000
+- ✅ Banco de dados PostgreSQL configurado
+- ✅ Webhook de pagamentos funcionando
+- ✅ Interface JADLOG responsiva
 
 ## 🚀 Tecnologias
 
 ### Backend
 - Node.js + Express.js
 - Prisma ORM
-- PostgreSQL
-- Nodemailer + Mailgun (envio de emails)
+- PostgreSQL (Replit/Neon)
+- Nodemailer + Mailgun (envio de emails - opcional)
 
 ### Frontend
 - Svelte 4.x
@@ -20,47 +28,60 @@ Sistema completo de rastreamento de pedidos com integração de pagamento PIX.
 
 ```
 .
-├── index.js              # Servidor backend (Express)
+├── index.js              # Servidor Express (API + serve frontend)
+├── start.sh              # Script de inicialização (build + start)
 ├── prisma/
 │   └── schema.prisma     # Schema do banco de dados
-├── front/                # Aplicação frontend
+├── front/                # Aplicação Svelte
 │   ├── src/
 │   │   ├── App.svelte    # Componente principal
 │   │   └── main.js
+│   ├── dist/             # Build do frontend (servido pelo Express)
 │   ├── public/           # Assets estáticos
 │   └── vite.config.js    # Configuração do Vite
-└── start.sh              # Script de inicialização
+├── test-webhook.sh       # Script de teste do webhook
+├── WEBHOOK_INFO.md       # Documentação do webhook
+└── .env.example          # Exemplo de configuração
 ```
 
 ## 🔧 Configuração
 
-### Variáveis de Ambiente Necessárias
+### Variáveis de Ambiente (Opcional)
 
-O projeto utiliza as seguintes variáveis de ambiente:
+O sistema **funciona sem configuração de email**. Para habilitar envio de emails, configure:
 
-**Backend:**
-- `DATABASE_URL` - URL de conexão PostgreSQL (já configurado)
-- `MAIL_PROVIDER` - Provedor de email (ex: gmail)
-- `SEND_MAIL` - Email remetente
-- `MAIL_SECRET` - Senha/token do email
-- `MAILGUN_SECRET` - API key do Mailgun
-- `DOMAIN_MAILGUN` - Domínio do Mailgun
+**Opção 1: Gmail**
+```bash
+MAIL_PROVIDER=gmail
+SEND_MAIL=seu-email@gmail.com
+MAIL_SECRET=sua-senha-de-app
+```
 
-**Frontend (.env em front/):**
-- `VITE_API_URL` - URL da API backend
-- `VITE_CHECKOUT_URL` - URL do checkout de pagamento
+**Opção 2: Mailgun**
+```bash
+MAIL_PROVIDER=mailgun
+SEND_MAIL=noreply@seudominio.com
+MAILGUN_SECRET=sua-api-key
+DOMAIN_MAILGUN=seudominio.com
+```
+
+**URL do Frontend (para links nos emails)**
+```bash
+DOMAIN_FRONT=https://seu-dominio.replit.dev
+```
 
 ## 🏃 Como Executar
 
-O projeto está configurado com um workflow que inicia automaticamente:
+O sistema já está rodando! Para reiniciar:
 
-1. Backend na porta 3001
-2. Frontend na porta 5000
-
-Para reiniciar manualmente:
 ```bash
 bash start.sh
 ```
+
+O script automaticamente:
+1. Builda o frontend (Svelte)
+2. Inicia o servidor na porta 5000
+3. Serve API + Frontend na mesma porta
 
 ## 💾 Banco de Dados
 
@@ -92,8 +113,55 @@ Verifica o status da API
 Consulta transação por CPF/CNPJ
 - Body: `{ "document": "12345678900" }`
 
-### POST `/api/v1/a681330106f7d54af7effd684fb63b9484858acc/webhook/vega`
-Webhook para receber notificações de pagamento
+### POST `/api/v1/a681330106f7d54af7effd684fb63b9484858acc/vega/webhook`
+**Webhook principal** para receber notificações de pagamento
+
+**Formato do Payload:**
+```json
+{
+  "status": "APPROVED",
+  "transaction_id": "TEST123",
+  "total_price": "99.00",
+  "updated_at": "2025-10-30T02:50:16.000Z",
+  "customer": {
+    "name": "João Silva",
+    "email": "teste@example.com",
+    "document": "12345678900"
+  },
+  "address": {
+    "city": "São Paulo",
+    "street": "Rua Teste",
+    "number": "123",
+    "district": "Centro"
+  }
+}
+```
+
+**Resposta de Sucesso (200):**
+```json
+{
+  "id": 1,
+  "externalId": "TEST123",
+  "document": "12345678900",
+  "status": "APPROVED",
+  "paidAmount": 9900,
+  "paidAt": "2025-10-30T02:50:16.000Z",
+  "customerId": 1
+}
+```
+
+## 🧪 Testando o Webhook
+
+Execute o script de teste incluído:
+
+```bash
+bash test-webhook.sh
+```
+
+**Resultado esperado:**
+```
+✅ Webhook funcionou! Transação criada no banco de dados.
+```
 
 ## 📝 Funcionalidades
 

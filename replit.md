@@ -1,29 +1,40 @@
-# Localize App (Rastreio de Pedidos)
+# Localize App (Rastreio de Pedidos JADLOG)
 
 ## Overview
-Projeto full-stack para rastreamento de pedidos com sistema de pagamento PIX. O projeto consiste em uma API backend (Node.js/Express) e um frontend (Svelte).
+Sistema full-stack de rastreamento de pedidos com integração PIX. Backend serve tanto a API REST quanto o frontend buildado na **porta 5000**, tornando o webhook acessível externamente.
 
-**Data de Extração**: 30 de Outubro de 2025
+**Status**: ✅ 100% Funcional  
+**Data de Setup**: 30 de Outubro de 2025
 
 ## Tipo de Projeto
-- **Backend**: Node.js + Express.js + Prisma ORM + PostgreSQL
-- **Frontend**: Svelte + Vite
-- **Funcionalidade Principal**: Sistema de rastreamento de pedidos com integração de pagamento PIX e envio de emails
+- **Backend**: Node.js + Express.js + Prisma ORM + PostgreSQL (Replit/Neon)
+- **Frontend**: Svelte + Vite (buildado e servido pelo Express)
+- **Funcionalidade Principal**: Rastreamento de pedidos com webhook PIX e emails opcionais
+
+## Arquitetura Atual
+**Sistema Unificado na Porta 5000:**
+- Express serve API REST (`/api/v1/*`)
+- Express serve frontend buildado (Svelte)
+- Webhook acessível externamente
+- PostgreSQL via Replit (sem necessidade de configuração externa)
 
 ## Estrutura do Projeto
 ```
-extracted_project/
-├── backend/          # API REST com Express.js
-│   ├── index.js      # Servidor principal
-│   ├── package.json  # Dependências do backend
-│   └── prisma/       # Schema do banco de dados
-│       └── schema.prisma
-├── front/            # Frontend com Svelte
-│   ├── src/          # Código fonte
-│   ├── public/       # Assets estáticos
-│   ├── package.json  # Dependências do frontend
+.
+├── index.js              # Servidor Express (API + serve frontend)
+├── start.sh              # Build frontend + start servidor
+├── package.json          # Dependências do backend
+├── prisma/
+│   └── schema.prisma     # Schema do banco (Transaction, Customer, Address)
+├── front/                # Frontend Svelte
+│   ├── src/
+│   │   └── App.svelte    # Componente principal
+│   ├── dist/             # Build do frontend (servido pelo Express)
+│   ├── public/           # Assets estáticos
 │   └── vite.config.js
-└── docker-compose.yaml
+├── test-webhook.sh       # Script de teste do webhook
+├── WEBHOOK_INFO.md       # Documentação do webhook
+└── .env.example          # Exemplo de configuração
 ```
 
 ## Funcionalidades Principais
@@ -68,18 +79,33 @@ extracted_project/
 - `VITE_CHECKOUT_URL`: URL do checkout
 
 ## Recent Changes
-- 30/10/2025: Projeto extraído do arquivo ZIP e configurado no Replit
-- Bug crítico corrigido: Renomeada variável `document` para `customerDocument` para evitar conflito com objeto global do navegador
-- Configurado Vite para porta 5000 com hosts permitidos (.replit.dev, .repl.co)
-- Backend configurado na porta 3001
-- Banco de dados PostgreSQL configurado com Prisma
-- Workflow configurado para iniciar backend e frontend automaticamente
-- Dependências instaladas e projeto totalmente funcional
+
+### 30/10/2025 - Setup e Correções Críticas
+1. ✅ **Projeto extraído** do arquivo ZIP e configurado
+2. ✅ **Bug crítico corrigido**: Variável `document` → `customerDocument` (conflito com objeto global)
+3. ✅ **Arquitetura redesenhada**: De dual-port (3001+5000) para single-port (5000)
+   - Backend agora serve frontend buildado
+   - Webhooks acessíveis externamente
+4. ✅ **Banco PostgreSQL** configurado (Replit/Neon - sem signup externo)
+5. ✅ **Email tornado opcional**: Sistema funciona sem configuração de email
+6. ✅ **Webhook testado e funcionando**: Status 200, transações sendo salvas
+7. ✅ **Limpeza de projeto**: Removidos arquivos Docker, yarn.lock, temporários
+8. ✅ **Documentação atualizada**: README.md com instruções completas
 
 ## Notas Técnicas
-- O backend usa Prisma para gerenciar o banco de dados PostgreSQL
-- O frontend está configurado para rodar na porta 5000
-- Backend roda na porta 3001
-- Sistema de email dual (Nodemailer e Mailgun) - requer configuração de credenciais
-- API possui endpoint de webhook para pagamentos PIX
-- Aplicação totalmente funcional e pronta para uso
+
+### Decisões de Arquitetura
+- **Porta Única (5000)**: Replit expõe apenas uma porta externamente. Backend serve tanto API quanto frontend buildado para permitir webhooks externos.
+- **Email Opcional**: Sistema funciona sem configuração de email (útil para testes). Token de rastreio aparece nos logs quando email não está configurado.
+- **Build no Start**: Frontend é buildado automaticamente no `start.sh` antes do servidor iniciar.
+- **URLs Relativas**: Frontend usa URLs relativas (`/api/v1/...`) para chamar a API.
+
+### Configuração
+- **Banco de Dados**: Automático via Replit (DATABASE_URL já configurado)
+- **Email** (Opcional): Gmail ou Mailgun - ver `.env.example`
+- **Webhook**: Testável via `bash test-webhook.sh`
+
+### Endpoints Principais
+- `GET /api/v1/status` - Status da API
+- `POST /api/v1/.../pix/document` - Consultar por CPF
+- `POST /api/v1/.../vega/webhook` - Webhook PIX (ativo)
