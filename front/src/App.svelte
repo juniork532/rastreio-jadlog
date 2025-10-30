@@ -217,6 +217,7 @@
   let checkoutUrl = `${import.meta.env.VITE_CHECKOUT_URL}`
 </script>
 
+<div class="app-wrapper">
 {#if showModalError}
   <div class="float-modal" transition:fly={{ y: -20 }}>
     <img src="/close-red.svg" alt="" class="close-btn" on:click={() => showModalError = !showModalError}>
@@ -404,6 +405,7 @@
   {/if}
 </main>
 {/if}
+</div>
 
 <style>
   * {
@@ -411,10 +413,28 @@
     --bg-main-color: #DC003A;
   }
   
-  html, body {
-    overflow-x: hidden;
-    max-width: 100vw;
+  :global(html), :global(body) {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    position: relative;
   }
+  
+  :global(*) {
+    max-width: 100%;
+  }
+  
+  :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .app-wrapper {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
   .loader {
     margin-top: 82px;
     --d:22px;
@@ -967,8 +987,13 @@
   }
   .float-modal img {
     max-width: 100%;
+    width: 100%;
     height: auto;
     display: block;
+    object-fit: cover;
+  }
+  .float-modal img:not(.close-btn) {
+    border-radius: 10px 10px 0 0;
   }
   .float-modal h2 {
     color: #000;
