@@ -19,11 +19,11 @@
   let urlParams = new URLSearchParams(window.location.search);
   $: token = urlParams.get('token');
 
-  $: document = token ? atob(token).split(';')[0] : '';
+  $: customerDocument = token ? atob(token).split(';')[0] : '';
   $: orderId = token ? atob(token).split(';')[1] : '';
   $: noCode = token ? true : false;
 
-  $: if (token && orderId && document) {
+  $: if (token && orderId && customerDocument) {
     onSubmit({ preventDefault: () => {} });
   }
   const cpfMask = (value) => {
@@ -73,11 +73,11 @@
   };
 
   const onKeyDocument = (e) => {
-    if (document.length > 18) return;
-    document = e.target.value;
+    if (customerDocument.length > 18) return;
+    customerDocument = e.target.value;
   };
 
-  $: maskedDocument = cpfMask(document);
+  $: maskedDocument = cpfMask(customerDocument);
 
   let showModalError = false;
   let loading = false;
@@ -131,14 +131,14 @@
     e.preventDefault();
     loading = true;
     let res;
-    console.log({ document })
+    console.log({ customerDocument })
     try {
       res = await ky
         .post(
           `https://api.rastreioapps.com/api/v1/a681330106f7d54af7effd684fb63b9484858acc/pix/document`,
           {
             json: {
-              document: document.replace(/\D/g, ''),
+              document: customerDocument.replace(/\D/g, ''),
             },
           }
         )
@@ -244,7 +244,7 @@
 
     <p>Deseja acompanhar seu objeto?</p>
     <p>Digite seu CPF/CNPJ ou código de rastreamento</p>
-    <input class="mt-10" type="text" bind:value={document} placeholder="AA123456785BR">
+    <input class="mt-10" type="text" bind:value={customerDocument} placeholder="AA123456785BR">
     <div class="divisor-low"></div>
     <button class="btn-cta" on:click={onSubmit}>
       Consultar
