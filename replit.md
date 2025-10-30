@@ -80,6 +80,12 @@ Sistema full-stack de rastreamento de pedidos com integração PIX. Backend serv
 
 ## Recent Changes
 
+### 30/10/2025 - Analytics e Configurações Finais
+1. ✅ **Microsoft Clarity integrado**: Analytics de comportamento do usuário
+   - Project ID: r4qrxvkbb9
+   - Script adicionado ao `<head>` do HTML
+   - Rastreamento de cliques, scrolls e interações
+
 ### 30/10/2025 - Configuração Mailgun e Link de Checkout
 1. ✅ **Mailgun configurado**: Email automático funcionando 100%
    - Domínio: rastreiodomomento.com
