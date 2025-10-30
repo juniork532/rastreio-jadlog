@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:13
+    container_name: localizedb
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: localizedb
+    ports:
+      - "5432:5432"
+    volumes:
+      - localize-data:/var/lib/postgresql/data
+
+  localize-api:
+    image: localize-api
+    container_name: localize-api
+    restart: always
+    depends_on:
+      - postgres
+    healthcheck:
+      test: curl --fail http://localhost:3001/api/v1/status || exit 1
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/localizedb"
+      MAILGUN_SECRET: "e1c131431c1cff8da683bf993e8cc313-17c877d7-ff36800c"
+      MAILGUN_DOMAIN: "rastreioapp.com"
+      DOMAIN_MAILGUN: "rastreioapp.com"
+      SEND_MAIL: "postmaster@rastreioapp.com"
+      MAIL_PROVIDER: "mailgun"
+      DOMAIN_FRONT: "https://rastreioapps.com"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.localize.rule=Host(`api.rastreioapps.com`)"
+      - "traefik.http.services.localize.loadbalancer.server.port=3001"
+      - "traefik.http.routers.localize.entrypoints=websecure"
+      - "traefik.http.routers.localize.tls.certresolver=letsencrypt"
+
+  traefik:
+    image: traefik:v2.9
+    container_name: traefik
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=mywiqe@gmail.com"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - "./letsencrypt:/letsencrypt"
+    restart: always
+
+  localize-web:
+    image: localize-front
+    container_name: localize-front
+    restart: always
+    ports:
+      - "8080:80"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.web.rule=Host(`rastreioapps.com`)"
+      - "traefik.http.services.web.loadbalancer.server.port=80"
+      - "traefik.http.routers.web.entrypoints=websecure"
+      - "traefik.http.routers.web.tls.certresolver=letsencrypt"
+
+volumes:
+  localize-data:
