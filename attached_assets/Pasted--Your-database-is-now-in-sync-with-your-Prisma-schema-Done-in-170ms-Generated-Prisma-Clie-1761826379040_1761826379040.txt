@@ -1,0 +1,326 @@
+
+🚀  Your database is now in sync with your Prisma schema. Done in 170ms
+
+✔ Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 120ms
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 5.22.0 -> 6.18.0                      │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+root@rastreio-jadlog:/var/www/jadlog# npm run build
+
+> clfood-api@1.0.0 build
+> cd front && npm install && npm run build
+
+
+up to date, audited 50 packages in 1s
+
+6 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (4 moderate, 2 high, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> front@0.0.0 build
+> vite build
+
+vite v5.2.9 building for production...
+transforming (1) index.html9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:223:4 A11y: visible, non-interactive elements with an on:click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as <button type="button"> or <a> might be more appropriate. See https://svelte.dev/docs/accessibility-warnings#a11y-click-events-have-key-events for more details.
+221: {#if showModalError}
+222:   <div class="float-modal" transition:fly={{ y: -20 }}>
+223:     <img src="/close-red.svg" alt="" class="close-btn" on:click={() => showModalError = !showModalError}>
+         ^
+224:     <img src="/banner-rastreio.png" alt="">
+225:     <div class="float-modal-body">
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:223:4 A11y: Non-interactive element <img> should not be assigned mouse or keyboard event listeners.
+221: {#if showModalError}
+222:   <div class="float-modal" transition:fly={{ y: -20 }}>
+223:     <img src="/close-red.svg" alt="" class="close-btn" on:click={() => showModalError = !showModalError}>
+         ^
+224:     <img src="/banner-rastreio.png" alt="">
+225:     <div class="float-modal-body">
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:537:0 Unused CSS selector ".timeline-content .info"
+535: }
+536: 
+537: .timeline-content .info {
+     ^
+538:     color: #ff0054;
+539:     font-size: 12px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:718:2 Unused CSS selector ".btn-error"
+716: 
+717:   /* OLD CSS - VVV */
+718:   .btn-error {
+       ^
+719:     background: rgb(104, 14, 14);
+720:     width: 80%;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:729:2 Unused CSS selector ".btn-container"
+727:     justify-content: center;
+728:   }
+729:   .btn-container {
+       ^
+730:     margin: 0px 20px;
+731:     height: 100px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:743:2 Unused CSS selector ".search-box p"
+741:     gap: 10px;
+742:   }
+743:   .search-box p {
+       ^
+744:     margin: 0px;
+745:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:746:2 Unused CSS selector ".search-box.active p"
+744:     margin: 0px;
+745:   }
+746:   .search-box.active p {
+       ^
+747:     color: #a1b9f5;
+748:     font-weight: bold;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:750:2 Unused CSS selector ".search-box.active small"
+748:     font-weight: bold;
+749:   }
+750:   .search-box.active small {
+       ^
+751:     position: absolute;
+752:     bottom: -15px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:756:2 Unused CSS selector ".search-list"
+754:     font-weight: bold;
+755:   }
+756:   .search-list {
+       ^
+757:     margin-top: 30px;
+758:     display: flex;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:764:2 Unused CSS selector ".search-box"
+762:   }
+763: 
+764:   .search-box {
+       ^
+765:     /* Adicione os estilos necessários aqui */
+766:     position: relative;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:769:2 Unused CSS selector ".search-box:not(:last-child)::after"
+767:     padding-left: 35px;
+768:   }
+769:   .search-box:not(:last-child)::after {
+       ^
+770:     content: '';
+771:     background: #d9d9d9;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:779:2 Unused CSS selector ".search-box.error p"
+777:     z-index: 2;
+778:   }
+779:   .search-box.error p {
+       ^
+780:     color: rgb(157, 43, 43);
+781:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:782:2 Unused CSS selector ".search-box:not(:last-child).passed::after"
+780:     color: rgb(157, 43, 43);
+781:   }
+782:   .search-box:not(:last-child).passed::after {
+       ^
+783:     background: #41c78f;
+784:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:786:2 Unused CSS selector ".status-indicator"
+784:   }
+785: 
+786:   .status-indicator {
+       ^
+787:     width: 18px;
+788:     height: 18px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:798:2 Unused CSS selector ".status-indicator.passed"
+796:   }
+797: 
+798:   .status-indicator.passed {
+       ^
+799:     background-color: #41c78f;
+800:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:801:2 Unused CSS selector ".status-indicator.active"
+799:     background-color: #41c78f;
+800:   }
+801:   .status-indicator.active {
+       ^
+802:     background-color: #a1b9f5;
+803:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:804:2 Unused CSS selector ".status-indicator.error"
+802:     background-color: #a1b9f5;
+803:   }
+804:   .status-indicator.error {
+       ^
+805:     background: rgb(157, 43, 43);
+806:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:807:2 Unused CSS selector ".search-title"
+805:     background: rgb(157, 43, 43);
+806:   }
+807:   .search-title {
+       ^
+808:     margin: 20px 0px 5px 0px;
+809:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:810:2 Unused CSS selector ".data-order"
+808:     margin: 20px 0px 5px 0px;
+809:   }
+810:   .data-order {
+       ^
+811:     padding: 0px 20px;
+812:     font-size: 20px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:862:2 Unused CSS selector ".modal-main *"
+860:     font-weight: 500;
+861:   }
+862:   .modal-main * {
+       ^
+863:     color: #1a1a1a;
+864:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:865:2 Unused CSS selector ".modal-main h3"
+863:     color: #1a1a1a;
+864:   }
+865:   .modal-main h3 {
+       ^
+866:     color: #1a1a1a;
+867:     font-size: 24px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:870:2 Unused CSS selector "main.order"
+868:     text-align: center;
+869:   }
+870:   main.order {
+       ^
+871:     height: 80vh;
+872:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:874:2 Unused CSS selector ".modal-main"
+872:   }
+873: 
+874:   .modal-main {
+       ^
+875:     background: #fff;
+876:     border-radius: 10px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:888:4 Unused CSS selector ".modal-main"
+886: 
+887:   @media (max-height: 680px) {
+888:     .modal-main {
+         ^
+889:       margin-top: 80px;
+890:     }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:893:2 Unused CSS selector ".modal-search"
+891:   }
+892: 
+893:   .modal-search {
+       ^
+894:     background: #fff;
+895:     border-radius: 10px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:907:2 Unused CSS selector ".modal-search .img-logo"
+905:   }
+906: 
+907:   .modal-search .img-logo {
+       ^
+908:     display: flex;
+909:     align-items: center;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:913:2 Unused CSS selector ".modal-search .title"
+911:     padding: 20px;
+912:   }
+913:   .modal-search .title {
+       ^
+914:     color: #1a1a1a;
+915:     font-size: 24px;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:918:2 Unused CSS selector ".container-modal"
+916:     margin-top: 30px;
+917:   }
+918:   .container-modal {
+       ^
+919:     display: flex;
+920:     flex-direction: column;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:925:2 Unused CSS selector ".form-search"
+923:     height: 100%;
+924:   }
+925:   .form-search {
+       ^
+926:     margin-top: 35px;
+927:     display: flex;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:933:2 Unused CSS selector ".form-search .input-group"
+931:     height: 70%;
+932:   }
+933:   .form-search .input-group {
+       ^
+934:     text-align: center;
+935:   }
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:936:2 Unused CSS selector ".form-search small"
+934:     text-align: center;
+935:   }
+936:   .form-search small {
+       ^
+937:     color: #a1b9f5;
+938:     font-weight: bold;
+9:12:33 AM [vite-plugin-svelte] /var/www/jadlog/front/src/App.svelte:1025:4 Unused CSS selector ".logo"
+1023: 
+1024:   @media (max-width: 600px) {
+1025:     .logo {
+          ^
+1026:       max-width: 180px;
+1027:     }
+✓ 916 modules transformed.
+dist/index.html                  0.89 kB │ gzip:  0.53 kB
+dist/assets/index-DGGBP2tN.css  10.27 kB │ gzip:  2.32 kB
+dist/assets/index-DRVObbaX.js   97.82 kB │ gzip: 33.49 kB
+✓ built in 3.81s
+root@rastreio-jadlog:/var/www/jadlog# pm2 start index.js --name jadlog-app
+pm2 save
+pm2 startup
+[PM2] Starting /var/www/jadlog/index.js in fork_mode (1 instance)
+[PM2] Done.
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 0  │ jadlog-app         │ fork     │ 0    │ online    │ 0%       │ 27.5mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+[PM2] Saving current process list...
+[PM2] Successfully saved in /root/.pm2/dump.pm2
+[PM2] Init System found: systemd
+Platform systemd
+Template
+[Unit]
+Description=PM2 process manager
+Documentation=https://pm2.keymetrics.io/
+After=network.target
+
+[Service]
+Type=forking
+User=root
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+Environment=PM2_HOME=/root/.pm2
+PIDFile=/root/.pm2/pm2.pid
+Restart=on-failure
+
+ExecStart=/usr/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/usr/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/usr/lib/node_modules/pm2/bin/pm2 kill
+
+[Install]
+WantedBy=multi-user.target
+
+Target path
+/etc/systemd/system/pm2-root.service
+Command list
+[ 'systemctl enable pm2-root' ]
+[PM2] Writing init configuration in /etc/systemd/system/pm2-root.service
+[PM2] Making script booting at startup...
+[PM2] [-] Executing: systemctl enable pm2-root...
+Created symlink /etc/systemd/system/multi-user.target.wants/pm2-root.service → /etc/systemd/system/pm2-root.service.
+[PM2] [v] Command successfully executed.
++---------------------------------------+
+[PM2] Freeze a process list on reboot via:
+$ pm2 save
+
+[PM2] Remove init script via:
+$ pm2 unstartup systemd
+root@rastreio-jadlog:/var/www/jadlog# pm2 logs jadlog-app --lines 20
+[TAILING] Tailing last 20 lines for [jadlog-app] process (change the value with --lines option)
+/root/.pm2/logs/jadlog-app-error.log last 20 lines:
+/root/.pm2/logs/jadlog-app-out.log last 20 lines:
+0|jadlog-a | ⏰ Cron job de emails diários configurado (10h todo dia)
+0|jadlog-a | Server is running on port 5000
+

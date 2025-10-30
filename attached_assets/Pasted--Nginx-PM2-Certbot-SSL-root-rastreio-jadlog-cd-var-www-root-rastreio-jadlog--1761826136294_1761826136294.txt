@@ -1,0 +1,90 @@
+ - Nginx
+   - PM2
+   - Certbot (SSL)
+
+root@rastreio-jadlog:~# cd /var/www
+root@rastreio-jadlog:/var/www# git clone https://github.com/juniork532/rastreio-jadlog.git jadlog
+cd jadlog
+Cloning into 'jadlog'...
+Username for 'https://github.com': juniork532     
+Password for 'https://juniork532@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/juniork532/rastreio-jadlog.git/'
+-bash: cd: jadlog: No such file or directory
+root@rastreio-jadlog:/var/www# git clone https://github.com/juniork532/rastreio-jadlog.git jadlog
+Cloning into 'jadlog'...
+Username for 'https://github.com': juniork532  
+Password for 'https://juniork532@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/juniork532/rastreio-jadlog.git/'
+root@rastreio-jadlog:/var/www# git clone https://github.com/juniork532/rastreio-jadlog.git jadlog
+Cloning into 'jadlog'...
+Username for 'https://github.com': juniork532
+Password for 'https://juniork532@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/juniork532/rastreio-jadlog.git/'
+root@rastreio-jadlog:/var/www# git clone https://github.com/juniork532/rastreio-jadlog.git jadlog
+Cloning into 'jadlog'...
+remote: Enumerating objects: 213, done.
+remote: Counting objects: 100% (213/213), done.
+remote: Compressing objects: 100% (113/113), done.
+remote: Total 213 (delta 96), reused 206 (delta 89), pack-reused 0 (from 0)
+Receiving objects: 100% (213/213), 1.47 MiB | 13.07 MiB/s, done.
+Resolving deltas: 100% (96/96), done.
+root@rastreio-jadlog:/var/www# cd jadlog
+root@rastreio-jadlog:/var/www/jadlog# npm install
+
+> clfood-api@1.0.0 postinstall
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 118ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Help us improve the Prisma ORM for everyone. Share your feedback in a short 2-min survey: https://pris.ly/orm/survey/release-5-22
+
+
+added 87 packages, and audited 88 packages in 9s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+9 vulnerabilities (3 low, 1 moderate, 4 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+root@rastreio-jadlog:/var/www/jadlog# cd front
+root@rastreio-jadlog:/var/www/jadlog/front# npm install
+cd ..
+
+added 49 packages, and audited 50 packages in 5s
+
+6 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (4 moderate, 2 high, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+root@rastreio-jadlog:/var/www/jadlog# cd ..
+root@rastreio-jadlog:/var/www# sudo -u postgres psql
+psql (14.19 (Ubuntu 14.19-0ubuntu0.22.04.1))
+Type "help" for help.
+
+postgres=# CREATE USER jadlog_user WITH PASSWORD 'Jadlog2024!Strong';
+CREATE DATABASE jadlog_db OWNER jadlog_user;
+GRANT ALL PRIVILEGES ON DATABASE jadlog_db TO jadlog_user;
+\q
+CREATE ROLE
+CREATE DATABASE
+GRANT
+root@rastreio-jadlog:/var/www# 
