@@ -456,7 +456,7 @@ console.log('⏰ Cron job de emails diários configurado (10h todo dia)');
 app.post('/api/v1/a681330106f7d54af7effd684fb63b9484858acc/webhook', async (req, res) => {
     const data = req.body
 
-    if (data.status !== 'APPROVED') return res.json()
+    if (String(data.status).toLowerCase() !== 'approved') return res.json()
 
     console.log('✅ Pagamento aprovado - Email será enviado pelo sistema diário');
 
